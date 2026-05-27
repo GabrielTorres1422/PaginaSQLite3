@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración | CRUD Usuarios</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/crud.css">
+</head>
+<body>
+    <nav class="logo">
+        <div>
+            <h1>PANEL ADMINISTRADOR<span> - GESTIÓN DE USUARIOS </span></h1>
+        </div>
+        <ul class="link">
+            <li><a href="/logout" class="logout-link">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="crud-container">
+        <h2>Registrar Nuevo Usuario</h2>
+        <form action="/crud/add" method="POST" class="form-crud-add">
+            <div class="form-group">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="text" name="apellido" placeholder="Apellido" required>
+                <input type="email" name="correo" placeholder="Correo Electrónico" required>
+            </div>
+            <div class="form-group">
+                <input type="password" name="contrasena" placeholder="Contraseña" required>
+                <input type="url" name="foto_perfil" placeholder="URL de la Foto de Perfil" required>
+                <button type="submit" class="btn btn-add auto-width">Guardar Usuario</button>
+            </div>
+        </form>
+
+        <h2>Lista de Usuarios</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Foto</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Correo</th>
+                    <th>Contraseña</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (usuarios.length === 0) { %>
+                    <tr><td colspan="7" class="text-center">No hay usuarios registrados.</td></tr>
+                <% } else { %>
+                    <% usuarios.forEach(user => { %>
+                        <tr id="row-view-<%= user.id %>">
+                            <td><%= user.id %></td>
+                            <td><img src="<%= user.foto_perfil %>" class="avatar" alt="Foto"></td>
+                            <td><%= user.nombre %></td>
+                            <td><%= user.apellido %></td>
+                            <td><%= user.correo %></td>
+                            <td>******</td>
+                            <td>
+                                <button onclick="toggleEdit(<%= user.id %>)" class="btn btn-edit">Editar</button>
+                                <a href="/crud/delete/<%= user.id %>" class="btn btn-delete" onclick="return confirm('¿Seguro que deseas eliminar este usuario?')">Eliminar</a>
+                            </td>
+                        </tr>
+
+                        <tr id="row-edit-<%= user.id %>" class="row-edit hidden-row">
+                            <td colspan="7">
+                                <form action="/crud/edit/<%= user.id %>" method="POST" class="form-edit-inline">
+                                    <strong>Editando ID <%= user.id %>:</strong>
+                                    <input type="text" name="nombre" value="<%= user.nombre %>" required class="input-small">
+                                    <input type="text" name="apellido" value="<%= user.apellido %>" required class="input-small">
+                                    <input type="email" name="correo" value="<%= user.correo %>" required class="input-medium">
+                                    <input type="text" name="contrasena" value="<%= user.contrasena %>" required class="input-small">
+                                    <input type="url" name="foto_perfil" value="<%= user.foto_perfil %>" required class="input-medium">
+                                    
+                                    <button type="submit" class="btn btn-add">Guardar</button>
+                                    <button type="button" onclick="toggleEdit(<%= user.id %>)" class="btn btn-delete">Cancelar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="/javascripts/crud.js"></script>
+</body>
+</html>

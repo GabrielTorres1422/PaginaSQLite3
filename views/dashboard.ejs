@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Programación II</title>
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+</head>
+<body>
+
+    <nav class="logo">
+        <div>
+            <h1>PROGRAMACIÓN II<span> - SECCIÓN 5 </span></h1>
+        </div>
+        <ul class="link nav-links">
+            <% if (user && user.role === 'user') { %>
+                <li class="user-profile-nav">
+                    <img src="<%= user.foto_perfil || 'https://cdn-icons-png.flaticon.com/512/149/149071.png' %>" 
+                         alt="Foto de perfil" class="profile-pic">
+                    <span class="user-name">
+                        <%= user.nombre %> <%= user.apellido %>
+                    </span>
+                </li>
+            <% } %>
+            <li><a href="#Integrantes">Integrantes</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Gestor de Tareas</h1>
+            <p>Bienvenido al sistema. Aquí puedes organizar tus pendientes, editarlos y realizar un seguimiento de tu progreso.</p>
+        </header>
+
+        <section class="form-container">
+            <h3>Crear Nueva Tarea</h3>
+            <form action="/tasks/add" method="POST">
+                <div class="input-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="description">Descripción</label>
+                    <textarea id="description" name="description"></textarea>
+                </div>
+                
+                <button type="submit">Guardar Tarea</button>
+            </form>
+        </section>
+
+        <section class="tasks-container">
+            <h3>Lista de Pendientes</h3>
+            <% if (tasks.length === 0) { %>
+                <p>No hay tareas registradas.</p>
+            <% } else { %>
+                <div class="task-list">
+                    <% tasks.forEach(task => { %>
+                        
+                        <div class="task-item <%= task.completed ? 'completed' : '' %>" id="task-<%= task.id %>">
+                            
+                            <div class="task-view-mode task-flex-container">
+                                <div class="task-content">
+                                    <strong><%= task.title %></strong>
+                                    <p><%= task.description %></p>
+                                </div>
+                                <div class="task-actions">
+                                    <a href="/tasks/toggle/<%= task.id %>" class="btn-toggle">
+                                        <%= task.completed ? 'Desmarcar' : 'Completar' %>
+                                    </a>
+                                    <button type="button" class="btn-edit" onclick="activarEdicion('<%= task.id %>')">Editar</button>
+                                    <a href="/tasks/delete/<%= task.id %>" class="btn-delete">Eliminar</a>
+                                </div>
+                            </div>
+
+                            <form action="/tasks/edit/<%= task.id %>" method="POST" class="task-edit-mode form-inline hidden-form">
+                                <div class="task-content">
+                                    <label class="edit-label">Editar Título:</label>
+                                    <input type="text" name="title" value="<%= task.title %>" required class="input-inline-edit">
+                                    
+                                    <label class="edit-label">Editar Descripción:</label>
+                                    <textarea name="description" required class="textarea-inline-edit" rows="2"><%= task.description %></textarea>
+                                </div>
+                                <div class="task-actions">
+                                    <button type="submit" class="btn-save-changes">Guardar Cambios</button>
+                                    <button type="button" class="btn-cancel" onclick="cancelarEdicion('<%= task.id %>')">Cancelar</button>
+                                </div>
+                            </form>
+
+                        </div> 
+
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+            
+        <div class="logout-container">
+            <a href="/logout" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </main>
+
+    <footer class="footer-info" id="Integrantes">
+        <p><strong>Ing. Gabriel Torres</strong> - C.I: 32.456.758</p>
+        <p><strong>Ing. Luis España</strong> - C.I: 32.253.603</p>
+    </footer>
+
+    <script src="/javascripts/dashboard.js"></script>
+</body>
+</html>

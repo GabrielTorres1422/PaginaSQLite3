@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <nav class="logo">
+        <div>
+            <h1>PROGRAMACIÓN II<span> - SECCIÓN 5 </span></h1>
+        </div>
+        <ul class="link nav-links">
+            <li><a href="/signup" class="btn-nav-outline">Registrarse</a></li>
+            <li><a href="#Integrantes">Integrantes</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div>
+            <h1 class="Inicio">Bienvenido de nuevo</h1>
+            <p>Por favor, ingresa tus credenciales</p>
+        </div>
+
+        <form action="/login" method="POST">
+            <div>
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+            </div>
+            
+            <div>
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" required placeholder="••••••••">
+            </div>
+
+            <% if (error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <button type="submit" class="login-button">Iniciar Sesión</button>
+            
+            <div class="signup-link">
+                <p>¿No tienes cuenta? <a href="/signup">Regístrate aquí</a></p>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer-info" id="Integrantes">
+        <p><strong>Ing. Gabriel Torres</strong> - C.I: 32.456.758</p>
+        <p><strong>Ing. Luis España</strong> - C.I: 32.253.603</p>
+    </footer>
+</body>
+</html>

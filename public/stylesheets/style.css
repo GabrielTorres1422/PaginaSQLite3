@@ -1,0 +1,217 @@
+/*Variables globales*/
+:root {
+    --bg-base: #0f0f13;
+    --bg-card: #1c1c21;
+    --bg-input: #27272e;
+    --text-main: #f3f3f3;
+    --text-muted: #a1a1aa;
+    --accent: #facc15; 
+    --accent-hover: #eab308;
+    --border-color: #33333b;
+    --radius: 8px;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/*Reset y Estilos Base*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*Navegación (Logo e Integrantes)*/
+.logo {
+    width: 100%;
+    max-width: 1200px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.logo h1 span {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.link {
+    list-style: none;
+}
+
+.link a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.link a:hover {
+    color: var(--accent);
+}
+
+/*Contenedor Principal (Login Card)*/
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem 1rem;
+}
+
+main > div:first-child {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.Inicio {
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+main p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/*Formulario*/
+form {
+    background-color: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+form div {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+input {
+    width: 100%;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.15);
+}
+
+/* Botón de Login */
+.login-button {
+    width: 100%;
+    background-color: var(--accent);
+    color: var(--bg-base);
+    border: none;
+    padding: 0.9rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.3s;
+    margin-top: 0.5rem;
+}
+
+.login-button:hover {
+    background-color: var(--accent-hover);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+/* Mensaje de Error */
+.error-message {
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    padding: 0.7rem;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    /* Sobrescribir el estilo inline del HTML */
+    color: #ff8080 !important; 
+}
+
+/* Enlace de Registro */
+.signup-link {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.signup-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/*Footer (Integrantes)*/
+.footer-info {
+    width: 100%;
+    padding: 2rem;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.footer-info p {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-info strong {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+}
+/* Responsive */
+@media (max-width: 480px) {
+    form {
+        padding: 1.5rem;
+    }
+}
